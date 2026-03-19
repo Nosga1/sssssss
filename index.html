@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nöbet Çizelgesi - Mobil Uyumlu v4.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d2e;
+            --surface2: #252840;
+            --surface3: #1e2138;
+            --border: #2e3250;
+            --accent: #6c63ff;
+            --accent2: #a78bfa;
+            --green: #22c55e;
+            --red: #ef4444;
+            --yellow: #f59e0b;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --paramedik: #818cf8;
+            --att: #34d399;
+            --sofor: #fb923c;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --sidebar-width: 480px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header.ui-header {
+            background: linear-gradient(135deg, #1a1d2e 0%, #252840 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-box {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .header-title {
+            flex: 1;
+        }
+
+        .header-title h1 {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .header-title p {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* App Layout */
+        .app {
+            display: flex;
+            min-height: calc(100vh - 61px);
+            position: relative;
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* Sidebar */
+        .left-panel {
+            width: var(--sidebar-width);
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 61px);
+            position: sticky;
+            top: 61px;
+            transition: transform 0.3s ease;
+        }
+
+        .month-bar {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface2);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .month-bar input {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+            flex: 1;
+        }
+
+        .pers-section {
+            padding: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .add-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            background: var(--surface3);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .inline-cal {
+            background: var(--surface3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .day-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .day-btn.want {
+            background: rgba(34, 197, 94, 0.15);
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .day-btn.notwant {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .day-btn.weekend {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #5b52f0);
+            color: #fff;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #16a34a, var(--green));
+            color: #fff;
+        }
+
+        .btn-pdf {
+            background: #dc2626;
+            color: #fff;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .personnel-panel {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .person-card {
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+        }
+
+        .person-card.selected {
+            background: rgba(108, 99, 255, 0.08);
+            border-left: 3px solid var(--accent);
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .avatar.paramedik {
+            background: rgba(129, 140, 248, .2);
+            color: var(--paramedik);
+        }
+
+        .avatar.att {
+            background: rgba(52, 211, 153, .2);
+            color: var(--att);
+        }
+
+        .avatar.sofor {
+            background: rgba(251, 146, 60, .2);
+            color: var(--sofor);
+        }
+
+        .person-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .person-name {
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .role-badge {
+            font-size: 9px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .badge-paramedik {
+            background: rgba(129, 140, 248, .2);
+            color: var(--paramedik);
+        }
+
+        .badge-att {
+            background: rgba(52, 211, 153, .2);
+            color: var(--att);
+        }
+
+        .badge-sofor {
+            background: rgba(251, 146, 60, .2);
+            color: var(--sofor);
+        }
+
+        .action-bt {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            cursor: pointer;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-actions h2 {
+            font-size: 18px;
+            font-weight: 800;
+            flex: 1;
+            min-width: 100%;
+            margin-bottom: 4px;
+        }
+
+        .summary-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .summary-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            min-width: 120px;
+            flex: 1;
+        }
+
+        .summary-card .name {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .summary-card .count-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 4px;
+        }
+
+        .summary-card .count {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--accent2);
+        }
+
+        .status-ok {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-warn {
+            color: var(--yellow);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-error {
+            color: var(--red);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        /* Document Preview */
+        .output-container {
+            width: 100%;
+            overflow-x: auto;
+            background: #333;
+            padding: 10px;
+            border-radius: var(--radius);
+        }
+
+        #official-document {
+            background: white;
+            color: black;
+            padding: 20px;
+            width: 210mm;
+            margin: 0 auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .doc-header {
+            display: flex;
+            justify-content: space-between;
+            border: 2px solid black;
+            padding: 8px;
+            margin-bottom: -2px;
+            text-align: center;
+        }
+
+        .header-center h1 {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .header-center h2 {
+            font-size: 12px;
+            margin: 2px 0;
+        }
+
+        table.official-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 2px solid black;
+        }
+
+        table.official-table th,
+        table.official-table td {
+            border: 1px solid black;
+            padding: 4px 2px;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .bg-weekend {
+            background-color: #00a0e9 !important;
+            color: white !important;
+        }
+
+        .editable-cell:hover {
+            background-color: #ebf8ff;
+            cursor: pointer;
+        }
+
+        /* DB Status */
+        .db-status {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .db-status.online {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--green);
+        }
+
+        .db-status.offline {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--red);
+        }
+
+        /* Modals & Toasts */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .picker-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 50vh;
+            overflow-y: auto;
+            margin: 15px 0;
+        }
+
+        .picker-item {
+            padding: 12px;
+            border-radius: 8px;
+            background: var(--surface3);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            text-align: center;
+            pointer-events: auto;
+        }
+
+        /* Mobile Responsive Overrides */
+        @media (max-width: 1024px) {
+            .app {
+                flex-direction: column;
+            }
+
+            .left-panel {
+                position: fixed;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                height: auto;
+                max-height: 85vh;
+                z-index: 200;
+                border-right: none;
+                border-top: 1px solid var(--border);
+                transform: translateY(100%);
+            }
+
+            .left-panel.active {
+                transform: translateY(0);
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .sidebar-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 150;
+                display: none;
+                opacity: 0;
+                transition: opacity 0.3s;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+                opacity: 1;
+            }
+
+            #official-document {
+                width: 100%;
+                transform-origin: top left;
+            }
+
+            .top-actions h2 {
+                font-size: 16px;
+            }
+
+            .btn {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header.ui-header {
+                padding: 8px 15px;
+            }
+
+            .header-title h1 {
+                font-size: 14px;
+            }
+
+            .top-actions {
+                gap: 6px;
+            }
+
+            .btn {
+                font-size: 11px;
+                padding: 8px 10px;
+            }
+
+            .summary-card {
+                min-width: 45%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="ui-header">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div class="logo-box">🚑</div>
+        <div class="header-title">
+            <h1>Nöbet Sistemi v4.0</h1>
+            <div id="db-indicator" class="db-status offline">☁️ Çevrimdışı</div>
+        </div>
+        <button class="action-bt" onclick="toggleSettings()" style="width:36px; height:36px">⚙️</button>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="app">
+        <aside class="left-panel" id="left-panel">
+            <div class="month-bar">
+                <input type="month" id="month-picker" onchange="changeMonth();" />
+                <button class="btn btn-ghost" onclick="toggleSidebar()" style="padding:4px 8px">Kapat</button>
+            </div>
+            <div class="pers-section">
+                <div class="section-label"><span id="form-title">PERSONEL EKLE</span></div>
+                <div class="add-form">
+                    <div class="form-group"><label>Ad Soyad</label><input type="text" id="inp-name"
+                            placeholder="Örn: Dr. Ahmet" /></div>
+                    <div class="form-group"><label>Rol</label>
+                        <select id="inp-role">
+                            <option value="Paramedik">DR-AABT-ATT</option>
+                            <option value="ATT">ATT</option>
+                            <option value="Şoför">SÜRÜCÜ</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Birlikte Çalışamaz</label><select id="inp-block-partner"></select>
+                    </div>
+                    <div class="inline-cal">
+                        <div class="days-grid" id="days-grid"></div>
+                    </div>
+                    <button class="btn btn-primary" id="btn-submit" onclick="submitPersonnel()">Kaydet /
+                        Güncelle</button>
+                </div>
+            </div>
+            <div class="personnel-panel" id="personnel-list"></div>
+        </aside>
+
+        <main class="main">
+            <div class="top-actions">
+                <h2>Nöbet Özetleri ve Önizleme</h2>
+                <button class="btn btn-ghost" onclick="createNewSchedule()">🆕 Yeni</button>
+                <button class="btn btn-success" onclick="generateSchedule()">📋 Oluştur</button>
+                <button class="btn btn-primary" id="btn-cloud-save" style="display:none;" onclick="manualSync()">💾
+                    Kaydet</button>
+                <button class="btn btn-pdf" id="btn-pdf" style="display:none;" onclick="exportPDF()">📥 PDF</button>
+            </div>
+
+            <div id="summary-area" class="summary-panel" style="display:none;"></div>
+
+            <div class="output-container">
+                <div id="output-area">
+                    <div style="text-align:center; padding:80px 20px; color:var(--text-muted)">
+                        <div style="font-size:40px; margin-bottom:10px">📅</div>
+                        <p>Çizelge oluşturmak için personel ekleyin.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals same as before but with minor responsive tweaks -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-content">
+            <h3 style="margin-bottom:15px">Ayarlar</h3>
+            <div class="form-group"><label>URL</label><input type="text" id="cfg-url" /></div>
+            <div class="form-group" style="margin-top:10px"><label>Key</label><input type="password" id="cfg-key" />
+            </div>
+            <div style="display:flex; gap:10px; margin-top:20px">
+                <button class="btn btn-primary" style="flex:1" onclick="saveSettings()">Bağlan</button>
+                <button class="btn btn-ghost" onclick="toggleSettings()">İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-content">
+            <h3 id="modal-title" style="font-size:15px">Değiştir</h3>
+            <div class="picker-list" id="picker-list"></div>
+            <button class="btn btn-ghost" style="width:100%" onclick="closeModal()">Kapat</button>
+        </div>
+    </div>
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+        // Main Logic (Same logic, slightly updated for mobile menu)
+        let personnel = [];
+        let editingId = null;
+        let currentSchedule = null;
+        let draftWants = new Set();
+        let draftNotwants = new Set();
+        let supabaseClient = null;
+
+        const DAY_NAMES = ['PAZAR', 'PTESİ', 'SALI', 'ÇARŞ', 'PERŞ', 'CUMA', 'CTESİ'];
+        const MONTH_NAMES = ['', 'OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
+
+        const mp = document.getElementById('month-picker');
+        mp.value = "2026-03";
+
+        function toggleSidebar() {
+            const p = document.getElementById('left-panel');
+            const o = document.getElementById('sidebar-overlay');
+            p.classList.toggle('active');
+            o.classList.toggle('active');
+        }
+
+        function getMonthInfo() {
+            const [y, m] = mp.value.split('-').map(Number);
+            return { year: y, month: m, days: new Date(y, m, 0).getDate() };
+        }
+
+        function initSupabase() {
+            const url = localStorage.getItem('sb_url') || 'https://iaslsdkrnxehzxtnbgfw.supabase.co';
+            const key = localStorage.getItem('sb_key') || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlhc2xzZGtybnhlaHp4dG5iZ2Z3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIwNDM2NzAsImV4cCI6MjA4NzYxOTY3MH0.k4cge2c8W5NLe5KQad2MrLxOGvAGmoN0EytJM8rA290';
+            const ind = document.getElementById('db-indicator');
+            if (url && key) {
+                try {
+                    supabaseClient = supabase.createClient(url, key);
+                    ind.className = 'db-status online'; ind.textContent = '☁️ Bulut Bağlı';
+                    loadFromCloud();
+                } catch (e) { ind.className = 'db-status offline'; ind.textContent = '⚠️ Hatalı Bağlantı'; }
+            }
+        }
+
+        async function saveToCloud() {
+            if (!supabaseClient) return;
+            const pData = personnel.map(p => ({
+                id: p.id, name: p.name, role: p.role, block_partner_id: p.block_partner_id,
+                wants: Array.from(p.wants), notwants: Array.from(p.notwants)
+            }));
+            await supabaseClient.from('personnel').upsert(pData);
+            if (currentSchedule) await supabaseClient.from('schedules').upsert({ month: mp.value, data: currentSchedule });
+        }
+
+        async function loadFromCloud() {
+            if (!supabaseClient) return;
+            const { data: pData } = await supabaseClient.from('personnel').select('*');
+            if (pData) {
+                personnel = pData.map(p => ({
+                    id: p.id, name: p.name, role: p.role, block_partner_id: p.block_partner_id,
+                    wants: new Set(p.wants || []), notwants: new Set(p.notwants || [])
+                }));
+                renderPersonnelList(); updateBlockPartnerDropdown();
+            }
+            const { data: sData } = await supabaseClient.from('schedules').select('*').eq('month', mp.value).single();
+            if (sData) {
+                currentSchedule = sData.data; renderOfficialTable();
+                document.getElementById('btn-pdf').style.display = 'inline-flex';
+                document.getElementById('btn-cloud-save').style.display = 'inline-flex';
+            } else {
+                currentSchedule = null;
+                document.getElementById('output-area').innerHTML = '<div style="text-align:center; padding:80px 20px; color:var(--text-muted)"><p>Bulutta kayıt bulunamadı.</p></div>';
+                document.getElementById('summary-area').style.display = 'none';
+                document.getElementById('btn-pdf').style.display = 'none';
+                document.getElementById('btn-cloud-save').style.display = 'none';
+            }
+        }
+
+        function renderInlineCalendar() {
+            const { year, month, days } = getMonthInfo();
+            const grid = document.getElementById('days-grid'); grid.innerHTML = '';
+            const firstDow = new Date(year, month - 1, 1).getDay();
+            for (let i = 0; i < firstDow; i++) grid.appendChild(document.createElement('div'));
+            for (let d = 1; d <= days; d++) {
+                const btn = document.createElement('button');
+                btn.className = 'day-btn'; btn.textContent = d;
+                if (draftWants.has(d)) btn.classList.add('want');
+                else if (draftNotwants.has(d)) btn.classList.add('notwant');
+                btn.onclick = () => {
+                    if (draftWants.has(d)) { draftWants.delete(d); draftNotwants.add(d); }
+                    else if (draftNotwants.has(d)) draftNotwants.delete(d);
+                    else draftWants.add(d);
+                    renderInlineCalendar();
+                };
+                grid.appendChild(btn);
+            }
+        }
+
+        function updateBlockPartnerDropdown() {
+            const select = document.getElementById('inp-block-partner');
+            select.innerHTML = '<option value="">— Kimseyle Engel Yok —</option>';
+            personnel.forEach(p => {
+                if (editingId && p.id === editingId) return;
+                const opt = document.createElement('option');
+                opt.value = p.id; opt.textContent = p.name;
+                select.appendChild(opt);
+            });
+        }
+
+        function submitPersonnel() {
+            const name = document.getElementById('inp-name').value.trim();
+            if (!name) return;
+            const role = document.getElementById('inp-role').value;
+            const blockPartnerId = document.getElementById('inp-block-partner').value;
+            if (editingId) {
+                const p = personnel.find(x => x.id === editingId);
+                if (p) Object.assign(p, { name, role, block_partner_id: blockPartnerId || null, wants: new Set(draftWants), notwants: new Set(draftNotwants) });
+            } else {
+                personnel.push({ id: Date.now().toString(), name, role, block_partner_id: blockPartnerId || null, wants: new Set(draftWants), notwants: new Set(draftNotwants) });
+            }
+            resetForm(); saveToCloud(); renderPersonnelList(); showToast('Bilgiler Buluta Gönderildi.');
+        }
+
+        function resetForm() {
+            editingId = null; document.getElementById('inp-name').value = '';
+            document.getElementById('form-title').textContent = 'PERSONEL EKLE';
+            draftWants.clear(); draftNotwants.clear(); renderInlineCalendar(); updateBlockPartnerDropdown();
+        }
+
+        function renderPersonnelList() {
+            const list = document.getElementById('personnel-list'); list.innerHTML = '';
+            personnel.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'person-card' + (editingId === p.id ? ' selected' : '');
+                card.onclick = () => editPerson(p.id);
+                const rc = p.role === 'Paramedik' ? 'paramedik' : p.role === 'ATT' ? 'att' : 'sofor';
+                card.innerHTML = `<div class="avatar ${rc}">${p.name[0]}</div><div class="person-info"><div class="person-name">${p.name}</div><div class="role-badge badge-${rc}">${p.role}</div></div><button class="action-bt" onclick="deletePerson('${p.id}', event)">🗑️</button>`;
+                list.appendChild(card);
+            });
+        }
+
+        function editPerson(id) {
+            const p = personnel.find(x => x.id === id); if (!p) return;
+            editingId = id; document.getElementById('inp-name').value = p.name;
+            document.getElementById('inp-role').value = p.role;
+            updateBlockPartnerDropdown(); document.getElementById('inp-block-partner').value = p.block_partner_id || '';
+            draftWants = new Set(p.wants); draftNotwants = new Set(p.notwants);
+            renderInlineCalendar(); document.getElementById('form-title').textContent = 'PERSONEL DÜZENLE';
+        }
+
+        async function deletePerson(id, e) {
+            e.stopPropagation(); if (confirm('Kalıcı olarak silinsin mi?')) {
+                personnel = personnel.filter(x => x.id !== id);
+                if (supabaseClient) await supabaseClient.from('personnel').delete().eq('id', id);
+                resetForm(); renderPersonnelList();
+            }
+        }
+
+        function generateSchedule() {
+            if (personnel.length < 3) { showToast('Yetersiz personel!', 'error'); return; }
+            const { year, month, days } = getMonthInfo();
+            currentSchedule = { year, month, dates: [] };
+            const shiftCount = new Array(personnel.length).fill(0);
+            const lastShiftDay = new Array(personnel.length).fill(-3);
+            const gunAsiriCount = new Array(personnel.length).fill(0);
+
+            for (let d = 1; d <= days; d++) {
+                let dc = { medic1: "-", medic2: "-", driver: "-" };
+                const pick = (roleFilter) => {
+                    let options = personnel.map((p, i) => ({ p, i }))
+                        .filter(x => {
+                            if (roleFilter && x.p.role !== roleFilter) return false;
+                            if (x.p.notwants.has(d)) return false;
+                            const prev = currentSchedule.dates[d - 2];
+                            if (prev && (prev.medic1 === x.p.name || prev.medic2 === x.p.name || prev.driver === x.p.name)) return false;
+                            if (dc.medic1 === x.p.name || dc.medic2 === x.p.name || dc.driver === x.p.name) return false;
+                            if (lastShiftDay[x.i] === d - 2 && gunAsiriCount[x.i] >= 1) return false;
+                            if (x.p.block_partner_id) {
+                                const bp = personnel.find(p => p.id === x.p.block_partner_id);
+                                if (bp && (dc.medic1 === bp.name || dc.medic2 === bp.name || dc.driver === bp.name)) return false;
+                            }
+                            const bMe = personnel.find(p => p.block_partner_id === x.p.id);
+                            if (bMe && (dc.medic1 === bMe.name || dc.medic2 === bMe.name || dc.driver === bMe.name)) return false;
+                            return true;
+                        }).sort((a, b) => {
+                            const gapA = d - lastShiftDay[a.i] - 1; const gapB = d - lastShiftDay[b.i] - 1;
+                            let sA = shiftCount[a.i] * 10, sB = shiftCount[b.i] * 10;
+                            if (gapA >= 6) sA -= 1000; if (gapB >= 6) sB -= 1000;
+                            if (a.p.wants.has(d)) sA -= 50; if (b.p.wants.has(d)) sB -= 50;
+                            return sA - sB;
+                        });
+                    if (options.length > 0) {
+                        const pk = options[0];
+                        if (lastShiftDay[pk.i] === d - 2) gunAsiriCount[pk.i]++;
+                        shiftCount[pk.i]++; lastShiftDay[pk.i] = d; return pk.p.name;
+                    }
+                    return "-";
+                };
+                dc.medic1 = pick('Paramedik'); if (dc.medic1 === "-") dc.medic1 = pick('ATT');
+                dc.medic2 = pick('ATT'); if (dc.medic2 === "-") dc.medic2 = pick('Paramedik');
+                dc.driver = pick('Şoför');
+                currentSchedule.dates.push({ dateStr: `${String(d).padStart(2, '0')}.${String(month).padStart(2, '0')}.${year}`, dayName: DAY_NAMES[new Date(year, month - 1, d).getDay()], isWeekend: [0, 6].includes(new Date(year, month - 1, d).getDay()), ...dc });
+            }
+            renderOfficialTable();
+            document.getElementById('btn-pdf').style.display = 'inline-flex';
+            document.getElementById('btn-cloud-save').style.display = 'inline-flex';
+            saveToCloud();
+        }
+
+        function calculateSummary() {
+            const area = document.getElementById('summary-area');
+            if (!currentSchedule) { area.style.display = 'none'; return; }
+            area.style.display = 'flex'; area.innerHTML = '';
+            const counts = {}; personnel.forEach(p => counts[p.name] = 0);
+            currentSchedule.dates.forEach(d => { if (counts[d.medic1] !== undefined) counts[d.medic1]++; if (counts[d.medic2] !== undefined) counts[d.medic2]++; if (counts[d.driver] !== undefined) counts[d.driver]++; });
+            personnel.forEach(p => {
+                const c = counts[p.name];
+                let sCls = 'status-ok', sTxt = 'İdeal';
+                if (c < 8) { sCls = 'status-warn'; sTxt = 'Az'; } if (c > 10) { sCls = 'status-error'; sTxt = 'Çok'; }
+                const card = document.createElement('div'); card.className = 'summary-card';
+                card.innerHTML = `<div class="name">${p.name}</div><div class="count-row"><span class="count">${c}</span><span class="${sCls}">${sTxt}</span></div>`;
+                area.appendChild(card);
+            });
+        }
+
+        function renderOfficialTable() {
+            const area = document.getElementById('output-area');
+            let rows = "";
+            currentSchedule.dates.forEach((day, idx) => {
+                rows += `<tr><td>${day.dateStr}</td><td class="${day.isWeekend ? 'bg-weekend' : ''}">${day.dayName}</td><td class="editable-cell" onclick="openPicker(${idx}, 'medic1')">${day.medic1}</td><td class="editable-cell" onclick="openPicker(${idx}, 'medic2')">${day.medic2}</td><td class="editable-cell" onclick="openPicker(${idx}, 'driver')">${day.driver}</td></tr>`;
+            });
+            area.innerHTML = `
+        <div id="official-document">
+            <div class="doc-header">
+                <div>TC SAĞLIK BKN.</div>
+                <div class="header-center"><h1>HATAY İL AMBULANS SERVİSİ</h1><h2>DÖRTYOL 3 NOLU ASHİ</h2><h3>${MONTH_NAMES[currentSchedule.month]} ${currentSchedule.year} NÖBET LİSTESI</h3></div>
+                <div>112 ACİL</div>
+            </div>
+            <table class="official-table">
+                <thead><tr><th>TARİH</th><th>GÜN</th><th>DR-AABT-ATT</th><th>ATT</th><th>SÜRÜCÜ</th></tr></thead>
+                <tbody>${rows}</tbody>
+            </table>
+        </div>`;
+            calculateSummary();
+        }
+
+        function openPicker(d, k) {
+            const modal = document.getElementById('edit-modal'); const list = document.getElementById('picker-list');
+            list.innerHTML = `<div class="picker-item" onclick="applyPick(${d}, '${k}', '-')">BOŞ (-)</div>`;
+            personnel.forEach(p => { const i = document.createElement('div'); i.className = 'picker-item'; i.textContent = p.name; i.onclick = () => applyPick(d, k, p.name); list.appendChild(i); });
+            modal.style.display = 'flex';
+        }
+        function applyPick(d, k, n) { currentSchedule.dates[d][k] = n; renderOfficialTable(); saveToCloud(); closeModal(); }
+        function closeModal() { document.getElementById('edit-modal').style.display = 'none'; }
+        function manualSync() { saveToCloud(); showToast('Buluta kaydedildi.'); }
+        async function createNewSchedule() { if (confirm('Sıfırlansın mı?')) { if (supabaseClient) await supabaseClient.from('schedules').delete().eq('month', mp.value); loadFromCloud(); } }
+        function exportPDF() { html2pdf().set({ margin: 0, filename: 'nobet.pdf' }).from(document.getElementById('official-document')).save(); }
+        function showToast(m, t = 'success') { const c = document.getElementById('toast-container'); const el = document.createElement('div'); el.className = 'toast'; el.textContent = m; c.appendChild(el); setTimeout(() => el.remove(), 3000); }
+        function toggleSettings() { const m = document.getElementById('settings-modal'); m.style.display = m.style.display === 'flex' ? 'none' : 'flex'; }
+        function saveSettings() { localStorage.setItem('sb_url', document.getElementById('cfg-url').value); localStorage.setItem('sb_key', document.getElementById('cfg-key').value); location.reload(); }
+
+        // Init
+        initSupabase(); renderInlineCalendar();
+    </script>
+</body>
+
+</html>
